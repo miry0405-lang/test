@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사회복지학과 3학년 학습 허브</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     뷰 1: 인덱스 (메인 허브)
+     - index.html 기반
+     - 6개 과목 카드 표시
+     - 버튼 클릭 시 요점정리/퀴즈 뷰로 전환
+═══════════════════════════════════════════════════════════ -->
+<div id="view-index" class="app-view active">
+
+  <div class="hero-header">
+    <!-- 즐겨찾기 버튼 -->
+    <button class="hero-fav-btn" onclick="openFavOverlay()" title="즐겨찾기 카드 보기">
+      ⭐<span class="fav-count-badge" id="favCountBadge"></span>
+    </button>
+    <!-- 전체 검색 버튼 -->
+    <button class="hero-search-btn" onclick="openMainSearch()" title="전체 요약 검색">🔍</button>
+    <div class="hero-icon">📚</div>
+    <div class="hero-title">사회복지학과 학습 허브</div>
+    <div class="hero-sub">과목별 요약정리 카드와 기출 퀴즈로<br>체계적으로 시험을 준비하세요</div>
+    <div class="hero-badge">🎓 방송통신대 사회복지학과 3학년 1학기 기말고사 대비</div>
+  </div>
+
+  <!-- 글자 크기 조절 바 — 전체 너비, 헤더에 밀착 -->
+  <div class="idx-fs-bar">
+    <span class="idx-fs-label">🔤 글자 크기</span>
+    <div class="idx-fs-btns">
+      <button class="idx-fsb idx-fsb-small"  data-key="작게"   onclick="setIdxFs(13,'작게')">가</button>
+      <button class="idx-fsb idx-fsb-mid active" data-key="보통"   onclick="setIdxFs(15,'보통')">가</button>
+      <button class="idx-fsb idx-fsb-large"  data-key="크게"   onclick="setIdxFs(17,'크게')">가</button>
+      <button class="idx-fsb idx-fsb-xlarge" data-key="더크게" onclick="setIdxFs(19,'더크게')">가</button>
+    </div>
+  </div>
+
+  <div class="idx-main">
+
+    <!-- 학습 현황 접이식 패널 -->
+    <div id="studyStatusPanel" style="margin-top:4px;margin-bottom:14px">
+      <div class="ssp-summary" onclick="toggleStudyPanel()">
+        <span class="ssp-label">📊 학습 현황</span>
+        <span class="ssp-chips" id="sspChips">
+          <span class="ssp-chip ssp-chip-gray">연습문제 후 업데이트</span>
+        </span>
+        <span class="ssp-arrow" id="sspArrow">›</span>
+      </div>
+      <div class="ssp-body" id="sspBody">
+        <div id="resumeBanner"></div>
+        <div id="wrongNoteSection"></div>
+      </div>
+    </div>
+
+    <!-- 과목 선택 -->
+    <div class="section-label">🎯 과목 선택</div>
+    <div class="subject-filter-wrap">
+      <div class="subject-filter-title">보고 싶은 과목을 선택하세요</div>
+      <div class="subject-filter-buttons" aria-label="과목 선택">
+        <button type="button" class="subject-filter-btn active" data-filter="all" onclick="toggleSubjectFilter('all', this)">전체</button>
+        <button type="button" class="subject-filter-btn" data-filter="1" onclick="toggleSubjectFilter(1, this)">사회복지학개론</button>
+        <button type="button" class="subject-filter-btn" data-filter="2" onclick="toggleSubjectFilter(2, this)">사회복지법제와 실천</button>
+        <button type="button" class="subject-filter-btn" data-filter="3" onclick="toggleSubjectFilter(3, this)">사회복지와 인권</button>
+        <button type="button" class="subject-filter-btn" data-filter="4" onclick="toggleSubjectFilter(4, this)">산업복지론</button>
+        <button type="button" class="subject-filter-btn" data-filter="5" onclick="toggleSubjectFilter(5, this)">프로그램 개발과 평가</button>
+        <button type="button" class="subject-filter-btn" data-filter="6" onclick="toggleSubjectFilter(6, this)">사회복지윤리와 철학</button>
+      </div>
+    </div>
+
+    <!-- 과목 목록 — 6개 과목 모두 표시 -->
+    <div class="section-label" id="subjectListLabel">✅ 학습 가능 과목</div>
+
+    <!-- ── 과목 1: 사회복지학개론 ── -->
+    <div class="subject-card theme-blue" data-subject-id="1">
+      <div class="card-header">
+        <div class="card-emoji">🌍</div>
+        <div class="card-info">
+          <div class="card-num">SUBJECT 01</div>
+          <div class="card-title">사회복지학개론</div>
+          <div class="card-desc">
+            사회복지의 역사·이념·제도<br>
+            <span class="card-tag" style="background:#dbeafe;color:#1d4ed8;">예시카드</span>
+            <span class="card-tag" style="background:#d1fae5;color:#065f46;">연습문제</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn btn-card" onclick="goSummary(1)">
+          <span class="btn-icon">📖</span>
+          <span class="btn-label">요약정리<span class="btn-sub">핵심 카드 요약</span></span>
+        </button>
+        <button class="action-btn btn-quiz" onclick="goQuiz(1)">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-label">연습문제<span class="btn-sub">랜덤 출제 25문항</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── 과목 2: 사회복지법제와 실천 ── -->
+    <div class="subject-card theme-purple" data-subject-id="2">
+      <div class="card-header">
+        <div class="card-emoji">⚖️</div>
+        <div class="card-info">
+          <div class="card-num">SUBJECT 02</div>
+          <div class="card-title">사회복지법제와 실천</div>
+          <div class="card-desc">
+            사회보장기본법·개별 복지법<br>
+            <span class="card-tag" style="background:#ede9fe;color:#5b21b6;">요약카드 15강</span>
+            <span class="card-tag" style="background:#d1fae5;color:#065f46;">기출문제</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn btn-card-purple" onclick="goSummary(2)">
+          <span class="btn-icon">📖</span>
+          <span class="btn-label">요약정리<span class="btn-sub">핵심 카드 요약</span></span>
+        </button>
+        <button class="action-btn btn-quiz" onclick="goQuiz(2)">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-label">연습문제<span class="btn-sub">랜덤 25문항</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── 과목 3: 사회복지와 인권 ── -->
+    <div class="subject-card theme-green" data-subject-id="3">
+      <div class="card-header">
+        <div class="card-emoji">🤝</div>
+        <div class="card-info">
+          <div class="card-num">SUBJECT 03</div>
+          <div class="card-title">사회복지와 인권</div>
+          <div class="card-desc">
+            인권의 이해와 사회복지 실천<br>
+            <span class="card-tag" style="background:#d1fae5;color:#065f46;">요약카드 0~15강</span>
+            <span class="card-tag" style="background:#d1fae5;color:#065f46;">기출문제</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn btn-card-green" onclick="goSummary(3)">
+          <span class="btn-icon">📖</span>
+          <span class="btn-label">요약정리<span class="btn-sub">핵심 카드 요약</span></span>
+        </button>
+        <button class="action-btn btn-quiz" onclick="goQuiz(3)">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-label">연습문제<span class="btn-sub">랜덤 출제 25문항</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── 과목 4: 산업복지론 ── -->
+    <div class="subject-card theme-orange" data-subject-id="4">
+      <div class="card-header">
+        <div class="card-emoji">🏭</div>
+        <div class="card-info">
+          <div class="card-num">SUBJECT 04</div>
+          <div class="card-title">산업복지론</div>
+          <div class="card-desc">
+            노동의 역사·산업복지 개념·분류와 관점·노동권보호·위험의 사회화<br>
+            <span class="card-tag" style="background:#fef3c7;color:#92400e;">요약카드 15강</span>
+            <span class="card-tag" style="background:#d1fae5;color:#065f46;">연습문제</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn btn-card-orange" onclick="goSummary(4)">
+          <span class="btn-icon">📖</span>
+          <span class="btn-label">요약정리<span class="btn-sub">핵심 카드 요약</span></span>
+        </button>
+        <button class="action-btn btn-quiz" onclick="goQuiz(4)">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-label">연습문제<span class="btn-sub">랜덤 출제 25문항</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── 과목 5: 프로그램 개발과 평가 ── -->
+    <div class="subject-card theme-red" data-subject-id="5">
+      <div class="card-header">
+        <div class="card-emoji">📊</div>
+        <div class="card-info">
+          <div class="card-num">SUBJECT 05</div>
+          <div class="card-title">프로그램 개발과 평가</div>
+          <div class="card-desc">
+            복지 프로그램 기획·개발·평가<br>
+            <span class="card-tag" style="background:#fee2e2;color:#b91c1c;">요약카드 15강</span>
+            <span class="card-tag" style="background:#d1fae5;color:#065f46;">연습문제</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn btn-card-red" onclick="goSummary(5)">
+          <span class="btn-icon">📖</span>
+          <span class="btn-label">요약정리<span class="btn-sub">핵심 카드 요약</span></span>
+        </button>
+        <button class="action-btn btn-quiz" onclick="goQuiz(5)">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-label">연습문제<span class="btn-sub">랜덤 출제 25문항</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── 과목 6: 사회복지윤리와 철학 ── -->
+    <div class="subject-card theme-cyan" data-subject-id="6">
+      <div class="card-header">
+        <div class="card-emoji">💭</div>
+        <div class="card-info">
+          <div class="card-num">SUBJECT 06</div>
+          <div class="card-title">사회복지윤리와 철학</div>
+          <div class="card-desc">
+            사회복지 가치·철학·윤리<br>
+            <span class="card-tag" style="background:#cffafe;color:#0e7490;">요약카드 15강</span>
+            <span class="card-tag" style="background:#d1fae5;color:#065f46;">연습문제</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn btn-card-cyan" onclick="goSummary(6)">
+          <span class="btn-icon">📖</span>
+          <span class="btn-label">요약정리<span class="btn-sub">핵심 카드 요약</span></span>
+        </button>
+        <button class="action-btn btn-quiz" onclick="goQuiz(6)">
+          <span class="btn-icon">✏️</span>
+          <span class="btn-label">연습문제<span class="btn-sub">랜덤 출제 25문항</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 이용 안내 -->
+    <div class="section-label">💡 이용 안내</div>
+    <div class="how-card">
+      <div class="how-title">🗺️ 이렇게 사용하세요</div>
+      <ul class="how-list">
+        <li><span>📖</span><span><b>요약정리</b> — 핵심 내용을 카드 형식으로 정리. 강의별 탭 이동, 키워드 검색, 글씨 크기 조절 가능.</span></li>
+        <li><span>✏️</span><span><b>연습문제</b> — 문제은행에서 랜덤 출제. 즉시 정답·해설 확인, 번호판으로 자유 이동.</span></li>
+        <li><span>📱</span><span>모바일·태블릿·PC 모두 최적화. 홈 화면에 추가하면 앱처럼 사용 가능.</span></li>
+      </ul>
+    </div>
+
+  </div><!-- /idx-main -->
+
+  <div class="idx-footer">
+    사회복지학과 기말시험 학습 허브 · 통합 단일 파일<br>
+  </div>
+
+  <!-- ── 전체 과목 요약 검색 오버레이 ── -->
+  <div id="main-search-overlay" role="dialog" aria-label="전체 요약 검색">
+    <div class="msr-header">
+      <button class="msr-close-btn" onclick="closeMainSearch()">✕ 닫기</button>
+      <div class="msr-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="msrInput" placeholder="전체 과목에서 키워드 검색... 예) 생존권, 사회보험, 인권"
+          oninput="doMainSearch(this.value)" autocomplete="off" autofocus>
+        <button class="msr-clear-btn" id="msrClearBtn" onclick="clearMainSearch()">✕</button>
+      </div>
+    </div>
+    <div class="msr-body" id="msrBody">
+      <!-- 초기 안내 -->
+      <div class="msr-hint" id="msrHint">
+        <div class="hint-icon">🔍</div>
+        <p>모든 과목의 요약정리 내용을 한 번에 검색할 수 있습니다.<br>키워드를 입력하면 관련 카드가 바로 표시됩니다.</p>
+        <div class="hint-chips">
+          <span class="hint-chip" onclick="setMainSearch('생존권')">생존권</span>
+          <span class="hint-chip" onclick="setMainSearch('사회보험')">사회보험</span>
+          <span class="hint-chip" onclick="setMainSearch('인권')">인권</span>
+          <span class="hint-chip" onclick="setMainSearch('복지국가')">복지국가</span>
+          <span class="hint-chip" onclick="setMainSearch('사회보장')">사회보장</span>
+          <span class="hint-chip" onclick="setMainSearch('노동')">노동</span>
+          <span class="hint-chip" onclick="setMainSearch('급여')">급여</span>
+          <span class="hint-chip" onclick="setMainSearch('지역사회')">지역사회</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /view-index -->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     [추가] 즐겨찾기 오버레이 (전체 앱 공통)
+═══════════════════════════════════════════════════════════ -->
+<div id="fav-overlay">
+  <div class="fav-ov-header">
+    <button class="fav-ov-close" onclick="closeFavOverlay()">← 돌아가기</button>
+    <span class="fav-ov-title">⭐ 즐겨찾기 카드</span>
+    <span id="favOvCount" style="font-size:.78em;color:#94a3b8"></span>
+  </div>
+  <div class="fav-ov-body" id="favOvBody"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     [추가] 강별 연습문제 미리보기 모달 (바텀시트)
+═══════════════════════════════════════════════════════════ -->
+<div id="rq-modal" onclick="closeRqModal(event)">
+  <div class="rq-sheet" onclick="event.stopPropagation()">
+    <div class="rq-sheet-drag"></div>
+    <div class="rq-sheet-header">
+      <div style="flex:1;min-width:0">
+        <div class="rq-sheet-title" id="rq-sheet-title">연습문제</div>
+        <div class="rq-sheet-count" id="rq-sheet-count"></div>
+      </div>
+      <button class="rq-global-toggle" id="rq-global-toggle" onclick="toggleAllAnswers()">정답 보기</button>
+      <button class="rq-close-btn" onclick="closeRqModal()">닫기</button>
+    </div>
+    <div class="rq-sheet-body" id="rq-sheet-body"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     뷰 2: 요점정리 (summary.html 기반)
+     - 동적 렌더링: SUMMARY_DATA 객체에서 챕터·카드 생성
+     - 챕터 탭 전환 / 키워드 검색 / 글씨 크기 조절
+═══════════════════════════════════════════════════════════ -->
+<div id="view-summary" class="app-view">
+
+  <div class="sum-sticky">
+    <div class="sum-site-header">
+      <div class="sum-header-row1">
+        <div class="sum-title-wrap">
+          <!-- 메인으로 돌아가는 버튼 -->
+          <button class="sum-back-btn" onclick="goIndex()">← 메인</button>
+          <div class="sum-header-titles">
+            <h1 id="sum-title-text">📚 요점정리</h1>
+            <p id="sum-subtitle-text">카드 요약</p>
+          </div>
+        </div>
+        <div class="sum-fs-wrap">
+          <button class="sum-fs-btn" onclick="setSumFs(13,'작게')">작게</button>
+          <button class="sum-fs-btn active" onclick="setSumFs(15,'보통')">보통</button>
+          <button class="sum-fs-btn" onclick="setSumFs(17,'약간크게')">약간크게</button>
+          <button class="sum-fs-btn" onclick="setSumFs(19,'크게')">크게</button>
+        </div>
+      </div>
+      <div class="sum-search-row">
+        <div class="sum-search-box">
+          <span>🔍</span>
+          <input type="text" id="sumSearchInput"
+            placeholder="키워드 검색 예) 생존권, 사회보험, 인권..."
+            oninput="doSumSearch(this.value)">
+          <button class="sum-srch-clear" id="sumClearBtn"
+            onclick="clearSumSearch()" style="display:none">✕</button>
+        </div>
+      </div>
+    </div>
+    <!-- 챕터 내비 (JS로 동적 생성) -->
+    <nav class="sum-ch-nav" id="sumChNav"></nav>
+  </div>
+
+  <!-- 카드 콘텐츠 영역 (JS로 동적 생성) -->
+  <div id="sumMain"></div>
+
+  <!-- 검색 결과 오버레이 -->
+  <div id="sumSearchResults">
+    <div class="sr-top-bar">
+      <button class="sr-back-btn" onclick="clearSumSearch()">← 돌아가기</button>
+      <div class="sr-search-box">
+        <span>🔍</span>
+        <input type="text" id="sumSearchInput2" placeholder="키워드 검색..."
+          oninput="syncSumSearch(this.value)">
+        <button class="sum-srch-clear" id="sumClearBtn2"
+          onclick="clearSumSearch()" style="display:none">✕</button>
+      </div>
+      <span class="sr-count" id="sumSrCount"></span>
+    </div>
+    <nav class="sr-ch-nav" id="srChNav"></nav>
+    <div class="sr-body" id="sumSrBody"></div>
+  </div>
+
+</div><!-- /view-summary -->
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     뷰 3: 퀴즈 (quiz.html 기반)
+     - 과목별 QUIZ_BANK에서 랜덤 출제
+     - 시작/진행/결과 3단계 화면 전환
+═══════════════════════════════════════════════════════════ -->
+<div id="view-quiz" class="app-view">
+
+  <!-- 상단 바 -->
+  <div id="qz-topbar">
+    <div style="display:flex;align-items:center">
+      <button class="qz-back-btn" onclick="goIndex()">← 메인</button>
+      <span class="qz-title-sm" id="qz-title-text">📚 퀴즈</span>
+    </div>
+    <div id="qz-font-btns">
+      <button class="qfb" onclick="setQzFs(13,'작게')">작게</button>
+      <button class="qfb active" onclick="setQzFs(16,'보통')">보통</button>
+      <button class="qfb" onclick="setQzFs(19,'크게')">크게</button>
+      <button class="qfb" onclick="setQzFs(22,'더크게')">더크게</button>
+    </div>
+  </div>
+
+  <div id="qz-app">
+
+    <!-- ── 시작 화면 ── -->
+    <div id="qz-start" class="qz-screen active">
+      <div class="qz-hero">
+        <div class="qz-hero-icon" id="qz-hero-icon">📚</div>
+        <h1 id="qz-hero-title">퀴즈</h1>
+        <p id="qz-hero-desc">문제를 불러오는 중...</p>
+        <div class="qz-info-grid">
+          <div class="qz-info-item"><div class="label">총 문제 수</div><div class="value" id="qz-info-total">-</div></div>
+          <div class="qz-info-item"><div class="label">출제 문항</div><div class="value" id="qz-info-count">-</div></div>
+          <div class="qz-info-item"><div class="label">강의 범위</div><div class="value" id="qz-info-range">-</div></div>
+          <div class="qz-info-item"><div class="label">문제 유형</div><div class="value">4지선다</div></div>
+        </div>
+        <button class="btn-start" onclick="startQuiz()">🎯 퀴즈 시작하기</button>
+      </div>
+    </div>
+
+    <!-- ── 퀴즈 진행 화면 ── -->
+    <div id="qz-quiz" class="qz-screen">
+      <div class="qz-prog-area">
+        <div class="qz-prog-row">
+          <span class="qz-prog-label">진행 상황</span>
+          <span class="qz-prog-count" id="qz-prog-count">1 / 25</span>
+        </div>
+        <div class="qz-prog-bar">
+          <div class="qz-prog-fill" id="qz-prog-fill" style="width:4%"></div>
+        </div>
+      </div>
+      <div class="chapter-badge" id="qz-chapter-badge">📖 제1강</div>
+      <div class="q-card">
+        <div class="q-number" id="qz-q-number">문제 1</div>
+        <div class="q-text" id="qz-q-text"></div>
+      </div>
+      <div class="options" id="qz-options"></div>
+      <div class="explanation" id="qz-explanation">
+        <div class="exp-title">💡 해설</div>
+        <div id="qz-occ-tag"></div>
+        <div id="qz-exp-text"></div>
+      </div>
+      <div class="qz-nav-row">
+        <button class="btn-nav" id="qz-btn-prev" onclick="qzNavigate(-1)">◀ 이전</button>
+        <button class="btn-nav" id="qz-btn-next" onclick="qzNavigate(1)">다음 ▶</button>
+      </div>
+      <button id="qz-check-btn" onclick="showQzResult()" disabled>📊 결과 확인하기</button>
+      <div class="grid-title">📋 문제 탐색</div>
+      <div class="num-grid" id="qz-num-grid"></div>
+    </div>
+
+    <!-- ── 결과 화면 ── -->
+    <div id="qz-result" class="qz-screen">
+      <div class="score-card">
+        <div class="score-circle">
+          <div class="score-num" id="qz-res-score">0</div>
+          <div class="score-denom" id="qz-res-denom">/ 25</div>
+        </div>
+        <div class="grade-badge" id="qz-grade-badge">-</div>
+        <div style="color:var(--muted);font-size:.9em" id="qz-res-pct"></div>
+        <div class="qz-stat-row">
+          <div class="stat-item"><div class="stat-label">✅ 정답</div><div class="stat-val c" id="qz-res-c">0</div></div>
+          <div class="stat-item"><div class="stat-label">❌ 오답</div><div class="stat-val w" id="qz-res-w">0</div></div>
+          <div class="stat-item"><div class="stat-label">🎯 정답률</div><div class="stat-val" id="qz-res-rate">0%</div></div>
+        </div>
+      </div>
+      <div class="result-list" id="qz-result-list"></div>
+      <button class="btn-retry" onclick="startQuiz()">🔄 새 문제로 다시 풀기</button>
+      <button class="btn-wrongnote" id="btnWrongNote" onclick="showWrongNoteView()">📝 오답노트 보기</button>
+    </div>
+
+    <!-- ── 오답노트 화면 ── -->
+    <div id="qz-wrongnote" class="qz-screen">
+      <div class="wn-header">
+        <h2>📝 오답노트</h2>
+        <p id="wn-subj-name">과목명</p>
+        <span class="wn-stat" id="wn-stat-text">0문제</span>
+      </div>
+      <div id="wn-list"></div>
+      <button class="wn-retry-btn" onclick="retryWrongOnly()">🔁 틀린 문제만 다시 풀기</button>
+      <button class="wn-clear-btn" onclick="clearWrongNote()">🗑️ 이 과목 오답노트 초기화</button>
+      <button class="btn-nav" style="margin-top:10px" onclick="showQzScreen('qz-result')">← 결과로 돌아가기</button>
+    </div>
+
+  </div><!-- /qz-app -->
+
+</div><!-- /view-quiz -->
+
+
+
+<!-- 과목 데이터 (registerSubject 방식) -->
+<script src="data/subject1.js"></script>
+<script src="data/subject2.js"></script>
+<script src="data/subject3.js"></script>
+<script src="data/subject4.js"></script>
+<script src="data/subject5.js"></script>
+<script src="data/subject6.js"></script>
+
+<!-- 앱 핵심 로직 (데이터 파일 로드 후 마지막에 로드) -->
+<script src="app.js"></script>
+</body>
+</html>
